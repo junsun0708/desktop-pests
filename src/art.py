@@ -119,6 +119,153 @@ def draw_dorae(canvas: tk.Canvas, size: int) -> None:
     )
 
 
+# ==== 커스텀 벡터 펫: 춘식이 풍 ============================================
+# 저작권 안전: 공식 이미지 불사용. 노란 원형 얼굴 + 작은 귀 + 분홍 볼 등 일반 특징만.
+def draw_chunsik(canvas: tk.Canvas, size: int) -> None:
+    s = size
+    # 얼굴 (노랑)
+    canvas.create_oval(
+        int(s * 0.10), int(s * 0.18),
+        int(s * 0.90), int(s * 0.92),
+        fill="#f4c430", outline="#8a6d19", width=2,
+    )
+    # 양쪽 작은 귀 (삼각)
+    canvas.create_polygon(
+        int(s * 0.20), int(s * 0.28),
+        int(s * 0.28), int(s * 0.10),
+        int(s * 0.36), int(s * 0.28),
+        fill="#f4c430", outline="#8a6d19", width=2,
+    )
+    canvas.create_polygon(
+        int(s * 0.64), int(s * 0.28),
+        int(s * 0.72), int(s * 0.10),
+        int(s * 0.80), int(s * 0.28),
+        fill="#f4c430", outline="#8a6d19", width=2,
+    )
+    # 분홍 볼 (양쪽)
+    canvas.create_oval(
+        int(s * 0.15), int(s * 0.55),
+        int(s * 0.30), int(s * 0.67),
+        fill="#ffb3c6", outline="",
+    )
+    canvas.create_oval(
+        int(s * 0.70), int(s * 0.55),
+        int(s * 0.85), int(s * 0.67),
+        fill="#ffb3c6", outline="",
+    )
+    # 큰 눈 두 개 (까만 점)
+    canvas.create_oval(
+        int(s * 0.34), int(s * 0.42),
+        int(s * 0.44), int(s * 0.54),
+        fill="#222", outline="",
+    )
+    canvas.create_oval(
+        int(s * 0.56), int(s * 0.42),
+        int(s * 0.66), int(s * 0.54),
+        fill="#222", outline="",
+    )
+    # 작은 눈 하이라이트
+    canvas.create_oval(
+        int(s * 0.37), int(s * 0.44),
+        int(s * 0.40), int(s * 0.47),
+        fill="#ffffff", outline="",
+    )
+    canvas.create_oval(
+        int(s * 0.59), int(s * 0.44),
+        int(s * 0.62), int(s * 0.47),
+        fill="#ffffff", outline="",
+    )
+    # 입 (작은 w 모양)
+    canvas.create_line(
+        int(s * 0.44), int(s * 0.66),
+        int(s * 0.50), int(s * 0.72),
+        int(s * 0.56), int(s * 0.66),
+        fill="#3b2a12", width=2, smooth=True,
+    )
+
+
+# ==== 커스텀 벡터 펫: 포뇨 풍 (빨간 머리 작은 캐릭터) =======================
+# 저작권 안전: 공식 이미지 불사용. 빨간 머리 + 둥근 얼굴 + 큰 눈의 일반 표현.
+def draw_ponyo(canvas: tk.Canvas, size: int) -> None:
+    s = size
+    # 빨간 머리카락 (뒤쪽 큰 덩어리)
+    canvas.create_oval(
+        int(s * 0.08), int(s * 0.05),
+        int(s * 0.92), int(s * 0.80),
+        fill="#d32f2f", outline="#7a1a1a", width=2,
+    )
+    # 얼굴 (살색 원)
+    canvas.create_oval(
+        int(s * 0.22), int(s * 0.30),
+        int(s * 0.78), int(s * 0.85),
+        fill="#ffe0b2", outline="#a26b2e", width=2,
+    )
+    # 머리 위 작은 삐침 두 개 (앞머리 가르마 느낌)
+    canvas.create_polygon(
+        int(s * 0.38), int(s * 0.30),
+        int(s * 0.45), int(s * 0.18),
+        int(s * 0.48), int(s * 0.30),
+        fill="#d32f2f", outline="#7a1a1a", width=1,
+    )
+    canvas.create_polygon(
+        int(s * 0.52), int(s * 0.30),
+        int(s * 0.55), int(s * 0.18),
+        int(s * 0.62), int(s * 0.30),
+        fill="#d32f2f", outline="#7a1a1a", width=1,
+    )
+    # 큰 눈 두 개 (흰 배경)
+    canvas.create_oval(
+        int(s * 0.30), int(s * 0.44),
+        int(s * 0.46), int(s * 0.60),
+        fill="#ffffff", outline="#222", width=2,
+    )
+    canvas.create_oval(
+        int(s * 0.54), int(s * 0.44),
+        int(s * 0.70), int(s * 0.60),
+        fill="#ffffff", outline="#222", width=2,
+    )
+    # 눈동자 (큰 검은 원)
+    canvas.create_oval(
+        int(s * 0.34), int(s * 0.47),
+        int(s * 0.42), int(s * 0.57),
+        fill="#222", outline="",
+    )
+    canvas.create_oval(
+        int(s * 0.58), int(s * 0.47),
+        int(s * 0.66), int(s * 0.57),
+        fill="#222", outline="",
+    )
+    # 눈 하이라이트
+    canvas.create_oval(
+        int(s * 0.36), int(s * 0.48),
+        int(s * 0.39), int(s * 0.51),
+        fill="#ffffff", outline="",
+    )
+    canvas.create_oval(
+        int(s * 0.60), int(s * 0.48),
+        int(s * 0.63), int(s * 0.51),
+        fill="#ffffff", outline="",
+    )
+    # 작은 미소
+    canvas.create_arc(
+        int(s * 0.42), int(s * 0.62),
+        int(s * 0.58), int(s * 0.76),
+        start=200, extent=140,
+        style="arc", outline="#7a1a1a", width=2,
+    )
+    # 양쪽 볼터치
+    canvas.create_oval(
+        int(s * 0.24), int(s * 0.62),
+        int(s * 0.32), int(s * 0.70),
+        fill="#ff8a80", outline="",
+    )
+    canvas.create_oval(
+        int(s * 0.68), int(s * 0.62),
+        int(s * 0.76), int(s * 0.70),
+        fill="#ff8a80", outline="",
+    )
+
+
 # ==== 커스텀 이미지 ==========================================================
 def draw_custom_image(canvas: tk.Canvas, size: int, image_path: str) -> tk.PhotoImage:
     """사용자가 지정한 이미지 파일을 Canvas 중앙에 그린다.
@@ -149,6 +296,8 @@ def _emoji_drawer(emoji: str) -> Callable[[tk.Canvas, int], None]:
 
 PET_DRAWERS: dict[str, Callable[[tk.Canvas, int], None]] = {
     "dorae": draw_dorae,
+    "chunsik": draw_chunsik,
+    "ponyo": draw_ponyo,
     **{name: _emoji_drawer(emoji) for name, emoji in EMOJI_PETS.items()},
 }
 

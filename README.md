@@ -68,7 +68,12 @@ python -m src.main --pet robot --count 3 --size 128 --speed 4.0
 
 ## 내장 펫 목록
 
-- `dorae` — 자체 드로잉 (파란 머리 + 흰 얼굴 + 수염, 저작권 안전 버전)
+### 벡터 자체 드로잉 (저작권 안전 버전)
+- `dorae` — 파란 머리 + 흰 얼굴 + 수염
+- `chunsik` — 노란 둥근 얼굴 + 작은 귀 + 분홍 볼
+- `ponyo` — 빨간 머리 + 살색 얼굴 + 큰 눈
+
+### 이모지 기반 (Segoe UI Emoji 컬러 렌더)
 - `cockroach` 🪳
 - `bug` 🪲
 - `ghost` 👻
