@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# venv
+.venv/
+venv/
+env/
+
+# 환경/시크릿
+.env
+.env.local
+*.pem
+*.key
+
+# 빌드 / 패키징
+dist/
+build/
+*.spec
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 사용자 커스텀 이미지 (개인 자산이므로 커밋 제외)
+assets/custom/

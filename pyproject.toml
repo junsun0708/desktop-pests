@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desktop-pests"
+version = "0.1.0"
+description = "Windows 바탕화면 위를 떠다니는 작은 캐릭터들 (도라에몽·바퀴벌레·유령 등). 클릭하면 사라짐."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+images = ["Pillow>=10.0.0"]
+
+[project.scripts]
+desktop-pests = "src.main:main"
+
+[tool.setuptools]
+packages = ["src"]
