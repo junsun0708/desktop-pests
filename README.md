@@ -102,15 +102,57 @@ python -m src.main --pet robot --count 3 --size 128 --speed 4.0
 - **macOS / Linux**: `-transparentcolor` 미지원. 배경이 자홍색 사각형으로 보임
   (포팅하려면 Qt 의 `WA_TranslucentBackground` 로 바꿔야 함)
 
+## 단일 EXE 빌드 (배포용)
+
+Python 설치 없이 **다른 사람도 .exe 하나만 받아 더블클릭**하면 실행되게 하려면
+PyInstaller 로 단일 실행 파일을 만든다. Windows 에서 빌드해야 한다 (Linux 에선
+Windows exe 를 만들 수 없다).
+
+### 방법 1 — 로컬 Windows 에서 빌드 (간단)
+
+```cmd
+cd desktop-pests
+scripts\build_win.bat
+```
+
+자동으로 PyInstaller 가 설치되고 `dist\desktop-pests.exe` 가 생성된다.
+이 파일 하나만 다른 PC 에 복사해 더블클릭하면 바로 실행된다.
+파일 크기는 약 15~30 MB (Python 런타임 번들 포함).
+
+### 방법 2 — GitHub Actions 로 자동 빌드
+
+`.github/workflows/build-windows.yml` 이 포함되어 있다. 이 repo 를 GitHub 에
+올린 뒤:
+
+- 태그 push (`git tag v0.1.0 && git push --tags`) → 자동 빌드 + Release 에 exe 첨부
+- 또는 Actions 탭에서 **workflow_dispatch** 로 수동 실행 → artifact 다운로드
+
+사내 동료에게는 Release 링크만 알려주면 끝.
+
+### 배포 후 사용법 (Windows 사용자)
+
+1. `desktop-pests.exe` 를 받아 아무 폴더에 둔다
+2. 더블클릭 → 도라에몽 3마리가 바탕화면을 돌아다닌다
+3. 다른 펫·마릿수로 실행하려면 **바로가기 파일**을 만든 뒤 속성 → 대상:
+   ```
+   C:\path\to\desktop-pests.exe --pet cockroach --count 5
+   ```
+4. 종료: 모든 펫을 클릭해 잡거나, 작업 관리자에서 `desktop-pests.exe` 종료
+
 ## 파일 구조
 
 ```
 desktop-pests/
 ├── src/
-│   ├── main.py     # argparse + mainloop
-│   ├── pet.py      # Toplevel 기반 Pet 창 + 이동 로직
-│   └── art.py      # 펫 드로잉 함수들 (도라에몽 벡터 + 이모지 목록 + 커스텀 이미지)
-├── scripts/run.bat # Windows 실행 래퍼
+│   ├── main.py               # argparse + mainloop
+│   ├── pet.py                # Toplevel 기반 Pet 창 + 이동 로직
+│   └── art.py                # 펫 드로잉 함수들
+├── scripts/
+│   ├── run.bat               # 개발자용 실행 래퍼
+│   └── build_win.bat         # Windows 단일 exe 빌드 스크립트
+├── .github/workflows/
+│   └── build-windows.yml     # GitHub Actions 자동 빌드 워크플로우
+├── run_app.py                # PyInstaller 엔트리 래퍼
 ├── requirements.txt
 ├── pyproject.toml
 └── README.md
