@@ -3,8 +3,9 @@
 Windows 바탕화면 위를 **작은 캐릭터들이 돌아다니게** 하는 장난감.
 클릭하면 해당 캐릭터가 "잡혀서" 사라진다.
 
-기본 캐릭터는 **도라에몽(자체 벡터 드로잉)** 이며, 🪳 바퀴벌레, 🤖 로봇, 👻 유령 등
-여러 가지 중에서 선택하거나 **내가 가진 이미지 파일**을 직접 지정할 수도 있다.
+기본 캐릭터는 **페페(슬픈 개구리, 자체 벡터 드로잉)** 이며, 🧞 도라에몽, 🪳 바퀴벌레,
+🤖 로봇, 👻 유령 등 여러 가지 중에서 선택하거나 **내가 가진 이미지 파일**을 직접
+지정할 수도 있다.
 
 ## 특징
 
@@ -37,31 +38,34 @@ python -m src.main [--pet NAME ...] [--count N] [--size PX] [--speed V] [--image
 ### 예시
 
 ```cmd
-REM 도라에몽 3마리 (기본)
+REM 페페 5마리 (기본, 최소 5)
 python -m src.main
 
-REM 바퀴벌레 5마리
-python -m src.main --pet cockroach --count 5
+REM 도라에몽 5마리
+python -m src.main --pet dorae --count 5
 
-REM 유령과 도라에몽 섞어서 6마리 (번갈아 배치)
-python -m src.main --pet ghost --pet dorae --count 6
+REM 바퀴벌레 7마리
+python -m src.main --pet cockroach --count 7
+
+REM 유령과 페페, 도라에몽 섞어서 9마리 (번갈아 배치)
+python -m src.main --pet ghost --pet pepe --pet dorae --count 9
 
 REM 사용 가능한 펫 목록 보기
 python -m src.main --list
 
 REM 내가 가진 이미지 파일로 띄우기 (PNG/GIF 기본 지원)
-python -m src.main --image C:\Users\me\Pictures\myface.png --count 4
+python -m src.main --image C:\Users\me\Pictures\myface.png --count 5
 
 REM 크기·속도 조절
-python -m src.main --pet robot --count 3 --size 128 --speed 4.0
+python -m src.main --pet robot --count 5 --size 128 --speed 4.0
 ```
 
 ### 기본값
 
 | 옵션 | 기본 | 설명 |
 |------|------|------|
-| `--pet` | `dorae` | 여러 번 지정 시 무작위 배치. `--list` 로 전체 목록 확인. |
-| `--count` | `3` | 몇 마리 띄울지. |
+| `--pet` | `pepe` | 여러 번 지정 시 무작위 배치. `--list` 로 전체 목록 확인. |
+| `--count` | `5` | 몇 마리 띄울지. **최소 5 이상**. |
 | `--size` | `96` | 한 마리 가로/세로 px. |
 | `--speed` | `2.5` | 한 틱당 이동 픽셀. |
 | `--image` | (없음) | PNG/GIF 파일 경로. 지정 시 `--pet` 보다 우선. JPG/WEBP 는 `pip install Pillow` 후 사용 가능. |
@@ -72,6 +76,7 @@ python -m src.main --pet robot --count 3 --size 128 --speed 4.0
 - `dorae` — 파란 머리 + 흰 얼굴 + 수염
 - `chunsik` — 노란 둥근 얼굴 + 작은 귀 + 분홍 볼
 - `ponyo` — 빨간 머리 + 살색 얼굴 + 큰 눈
+- `pepe` — 초록 얼굴 + 볼록 눈 + 내려간 입(슬픈 개구리 풍)
 
 ### 이모지 기반 (Segoe UI Emoji 컬러 렌더)
 - `cockroach` 🪳

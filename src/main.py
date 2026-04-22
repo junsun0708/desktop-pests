@@ -1,10 +1,10 @@
 """desktop-pests 엔트리포인트.
 
 사용 예:
-    python -m src.main                       # 기본: 도라에몽 3마리
-    python -m src.main --pet cockroach --count 5
-    python -m src.main --pet ghost --pet dorae --count 4
-    python -m src.main --image C:\\path\\to\\my.png --count 2
+    python -m src.main                       # 기본: 페페 5마리
+    python -m src.main --pet cockroach --count 6
+    python -m src.main --pet dorae --pet ghost --count 8
+    python -m src.main --image C:\\path\\to\\my.png --count 5
     python -m src.main --list                # 사용 가능한 펫 목록
 
 마우스로 클릭하면 해당 펫이 "잡혀서" 사라진다.
@@ -21,8 +21,9 @@ from pathlib import Path
 from src.art import PET_CHOICES
 from src.pet import Pet
 
-DEFAULT_PET = "dorae"
-DEFAULT_COUNT = 3
+DEFAULT_PET = "pepe"
+DEFAULT_COUNT = 5
+MIN_COUNT = 5
 TICK_MS = 30  # 약 33 fps
 
 
@@ -41,7 +42,8 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         "--count",
         type=int,
         default=DEFAULT_COUNT,
-        help=f"총 몇 마리 띄울지 (기본={DEFAULT_COUNT}). --image 와 함께면 이미지 펫 마릿수.",
+        help=f"총 몇 마리 띄울지 (기본={DEFAULT_COUNT}, 최소={MIN_COUNT}). "
+             "--image 와 함께면 이미지 펫 마릿수.",
     )
     parser.add_argument(
         "--size",
@@ -79,8 +81,8 @@ def main(argv: list[str] | None = None) -> int:
         print("\n커스텀 이미지도 쓸 수 있습니다: --image C:\\path\\to\\image.png")
         return 0
 
-    if args.count < 1:
-        print("--count 는 1 이상이어야 합니다.", file=sys.stderr)
+    if args.count < MIN_COUNT:
+        print(f"--count 는 {MIN_COUNT} 이상이어야 합니다.", file=sys.stderr)
         return 2
 
     if args.image is not None and not args.image.is_file():

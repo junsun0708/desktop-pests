@@ -266,6 +266,108 @@ def draw_ponyo(canvas: tk.Canvas, size: int) -> None:
     )
 
 
+# ==== 커스텀 벡터 펫: 페페(슬픈 개구리) 풍 ==================================
+# 저작권 안전: 공식 이미지 불사용. 초록 얼굴 + 볼록 눈 + 내려간 입 등 일반 특징만.
+def draw_pepe(canvas: tk.Canvas, size: int) -> None:
+    s = size
+    # 얼굴 (연한 초록 바탕)
+    canvas.create_oval(
+        int(s * 0.08), int(s * 0.22),
+        int(s * 0.92), int(s * 0.95),
+        fill="#7fbf4e", outline="#3a5d22", width=2,
+    )
+    # 턱 하이라이트 (살짝 밝은 영역)
+    canvas.create_oval(
+        int(s * 0.22), int(s * 0.58),
+        int(s * 0.78), int(s * 0.90),
+        fill="#a3d46e", outline="",
+    )
+    # 양쪽 눈두덩 (동그랗게 튀어나온 초록 혹)
+    canvas.create_oval(
+        int(s * 0.12), int(s * 0.08),
+        int(s * 0.46), int(s * 0.42),
+        fill="#7fbf4e", outline="#3a5d22", width=2,
+    )
+    canvas.create_oval(
+        int(s * 0.54), int(s * 0.08),
+        int(s * 0.88), int(s * 0.42),
+        fill="#7fbf4e", outline="#3a5d22", width=2,
+    )
+    # 눈 흰자
+    canvas.create_oval(
+        int(s * 0.17), int(s * 0.14),
+        int(s * 0.41), int(s * 0.38),
+        fill="#ffffff", outline="#222", width=2,
+    )
+    canvas.create_oval(
+        int(s * 0.59), int(s * 0.14),
+        int(s * 0.83), int(s * 0.38),
+        fill="#ffffff", outline="#222", width=2,
+    )
+    # 눈동자 (살짝 안쪽으로 몰린 슬픈 눈)
+    canvas.create_oval(
+        int(s * 0.28), int(s * 0.22),
+        int(s * 0.36), int(s * 0.32),
+        fill="#222", outline="",
+    )
+    canvas.create_oval(
+        int(s * 0.64), int(s * 0.22),
+        int(s * 0.72), int(s * 0.32),
+        fill="#222", outline="",
+    )
+    # 눈 하이라이트
+    canvas.create_oval(
+        int(s * 0.30), int(s * 0.24),
+        int(s * 0.33), int(s * 0.27),
+        fill="#ffffff", outline="",
+    )
+    canvas.create_oval(
+        int(s * 0.66), int(s * 0.24),
+        int(s * 0.69), int(s * 0.27),
+        fill="#ffffff", outline="",
+    )
+    # 양쪽 눈꺼풀 (슬픈 팔자 느낌, 위에서 살짝 덮이게)
+    canvas.create_arc(
+        int(s * 0.17), int(s * 0.12),
+        int(s * 0.41), int(s * 0.36),
+        start=20, extent=140,
+        style="chord", fill="#7fbf4e", outline="#3a5d22", width=2,
+    )
+    canvas.create_arc(
+        int(s * 0.59), int(s * 0.12),
+        int(s * 0.83), int(s * 0.36),
+        start=20, extent=140,
+        style="chord", fill="#7fbf4e", outline="#3a5d22", width=2,
+    )
+    # 콧구멍 두 개
+    canvas.create_oval(
+        int(s * 0.44), int(s * 0.50),
+        int(s * 0.48), int(s * 0.54),
+        fill="#3a5d22", outline="",
+    )
+    canvas.create_oval(
+        int(s * 0.52), int(s * 0.50),
+        int(s * 0.56), int(s * 0.54),
+        fill="#3a5d22", outline="",
+    )
+    # 입술 (양끝이 내려간 넓은 입 — 슬픈 표정)
+    canvas.create_line(
+        int(s * 0.18), int(s * 0.72),
+        int(s * 0.30), int(s * 0.76),
+        int(s * 0.50), int(s * 0.78),
+        int(s * 0.70), int(s * 0.76),
+        int(s * 0.82), int(s * 0.72),
+        fill="#2d2416", width=3, smooth=True,
+    )
+    # 입 가운데 살짝 처진 아래쪽 선
+    canvas.create_line(
+        int(s * 0.40), int(s * 0.80),
+        int(s * 0.50), int(s * 0.83),
+        int(s * 0.60), int(s * 0.80),
+        fill="#2d2416", width=2, smooth=True,
+    )
+
+
 # ==== 커스텀 이미지 ==========================================================
 def draw_custom_image(canvas: tk.Canvas, size: int, image_path: str) -> tk.PhotoImage:
     """사용자가 지정한 이미지 파일을 Canvas 중앙에 그린다.
@@ -298,6 +400,7 @@ PET_DRAWERS: dict[str, Callable[[tk.Canvas, int], None]] = {
     "dorae": draw_dorae,
     "chunsik": draw_chunsik,
     "ponyo": draw_ponyo,
+    "pepe": draw_pepe,
     **{name: _emoji_drawer(emoji) for name, emoji in EMOJI_PETS.items()},
 }
 
